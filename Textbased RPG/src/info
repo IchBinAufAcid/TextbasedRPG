@@ -1,0 +1,46 @@
+rpg/
+├── model/
+│   ├── Entities/
+│   │   ├── Entity.java          (abstract base class)
+│   │   ├── Player.java          (player character)
+│   │   └── Monster.java         (enemy characters)
+│   ├── Items/
+│   │   ├── Item.java            (abstract base class)
+│   │   ├── Weapon.java          (weapon items)
+│   │   └── Potion.java          (healing items)
+│   ├── Rooms/
+│   │   └── Room.java            (game locations)
+│   └── GameFactory.java         (creates game world)
+├── controller/
+│   └── GameController.java      (game logic)
+└── view/
+    ├── GameFrame.java           (main window)
+    └── GamePanel.java           (GUI components)
+
+**Class Hierarchy**
+
+Entity (abstract)
+├── Player
+└── Monster
+
+Item (abstract)
+├── Weapon
+└── Potion
+
+Room
+├── Contains: monsters, items, exits
+└── Connections: to other rooms
+
+
+| Command          | Alias | Action            | Example       |
+| ---------------- | ----- | ----------------- | ------------- |
+| `go <direction>` | -     | Move direction    | `go north`    |
+| `look`           | `l`   | Examine room      | `look`        |
+| `get <item>`     | -     | Pick up item      | `get sword`   |
+| `drop <item>`    | -     | Drop item         | `drop potion` |
+| `inventory`      | `i`   | Show inventory    | `inventory`   |
+| `use <item>`     | -     | Use/equip item    | `use sword`   |
+| `attack`         | `a`   | Attack monster    | `attack`      |
+| `stats`          | `s`   | Show player stats | `stats`       |
+| `help`           | `h`   | Show commands     | `help`        |
+| `quit`           | `q`   | Exit game         | `quit`        |
